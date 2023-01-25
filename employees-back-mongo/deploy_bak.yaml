@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: image backend from docker hub
+          image: houcemserver/myback:v1
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
