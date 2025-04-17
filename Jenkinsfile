@@ -13,11 +13,12 @@ pipeline {
 
 
   stages {
-     stage('checkout')
+
+     stage('checkout'){
        steps{
         checkout scm 
        }
-     
+  }
       stage('Build Image Backend') {
 
          steps{
