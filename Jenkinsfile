@@ -105,9 +105,9 @@ pipeline {
 
                 sh ''' 
                  ls -la 
-                  sed -i "s|{{BACKEND_IMAGE}}|$BACKEND_IMAGE|g" deploy_back.yaml
+                  sed -i "s|{{BACKEND_IMAGE}}|$BACKEND_IMAGE|g" deploy_bak.yaml
 
-                  kubectl apply -f deploy_back.yaml -n full
+                  kubectl apply -f deploy_bak.yaml -n full
                   sleep 10
                   kubectl get all -n full
                   '''
