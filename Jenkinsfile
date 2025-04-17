@@ -81,7 +81,7 @@ pipeline {
                 sh ''' 
                   
                   kubectl apply -f mongo.yaml -n full
-                  sleep 5
+                  sleep 10
                   kubectl get all -n full
                   '''
          }
@@ -98,10 +98,11 @@ pipeline {
 
          steps{
             script{
-               dir('employees-back-mongo'){
 
-                       withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
-               
+           withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+              
+                dir('employees-back-mongo'){
+
                 sh ''' 
                   sed -i "s|{{BACKEND_IMAGE}}|$BACKEND_IMAGE|g" deploy_back.yaml
                   kubectl apply -f deploy_back.yaml -n full
@@ -119,10 +120,10 @@ pipeline {
 
          steps{
             script{
-               dir('employees-front-mongo'){
-
-                       withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
-               
+              
+            withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+                
+                dir('employees-front-mongo'){
                 sh ''' 
                   sed -i "s|{{FRONTEND_IMAGE}}|$FRONTEND_IMAGE|g" deploy_front.yaml
                   kubectl apply -f deploy_front.yaml -n full
