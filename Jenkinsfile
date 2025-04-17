@@ -71,8 +71,108 @@ pipeline {
 
       }
 
+      stage('Deploy MongoDB'){
+
+        steps{
+          script {
+
+            withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+               
+                sh ''' 
+                  
+                  kubectl apply -f mongo.yaml -n full
+                  sleep 5
+                  kubectl get all -n full
+                  '''
+         }
+
+          }
+              
+        }
+
+
+      }
+      
+      stage('Deploy Backend'){
+
+
+         steps{
+            script{
+               dir('employees-back-mongo'){
+
+                       withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+               
+                sh ''' 
+                  
+                  kubectl apply -f deploy_back.yaml -n full
+                  sleep 5
+                  kubectl get all -n full
+                  '''
+         }
+               }
+               }
+            }
+         }
+
+        stage('Deploy Frontend'){
+
+
+         steps{
+            script{
+               dir('employees-front-mongo'){
+
+                       withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+               
+                sh ''' 
+                  
+                  kubectl apply -f deploy_front.yaml -n full
+                  sleep 5
+                  kubectl get all -n full
+                  '''
+         }
+               }
+               }
+            }
+         }
+
+        
+        stage('Deploy Ingress'){
+
+
+         steps{
+            script{
+              
+               withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
+               
+                sh ''' 
+                  
+                  kubectl apply -f ingress.yaml -n full
+                  sleep 5
+                  kubectl get all -n full
+                  '''
+               }
+               }
+               }
+       }
+         
+
+
+       
+       
+
+       
+       
+
+
+
+
+      }
+
+
+
+
+
   }
 
 
 
-}
