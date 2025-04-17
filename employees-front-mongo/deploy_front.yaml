@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: front
-          image: houcemserver/myfront:v1
+          image: "{{FRONTEND_IMAGE}}"
           imagePullPolicy: Always
           ports:
             - containerPort: 80

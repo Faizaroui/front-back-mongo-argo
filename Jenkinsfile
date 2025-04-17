@@ -103,7 +103,7 @@ pipeline {
                        withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
                
                 sh ''' 
-                  
+                  sed -i "s|{{BACKEND_IMAGE}}|$BACKEND_IMAGE|g" deploy_back.yaml
                   kubectl apply -f deploy_back.yaml -n full
                   sleep 5
                   kubectl get all -n full
@@ -124,7 +124,7 @@ pipeline {
                        withKubeConfig(caCertificate: '', clusterName: '', contextName: '', credentialsId: 'kube_config', namespace: '', restrictKubeConfigAccess: false, serverUrl: 'https://172.16.144.24:6443') {
                
                 sh ''' 
-                  
+                  sed -i "s|{{FRONTEND_IMAGE}}|$FRONTEND_IMAGE|g" deploy_front.yaml
                   kubectl apply -f deploy_front.yaml -n full
                   sleep 5
                   kubectl get all -n full
