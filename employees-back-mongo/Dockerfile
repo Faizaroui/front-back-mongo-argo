@@ -1,12 +1,14 @@
 ### STAGE 1: Build ###
-FROM quay.io/snowdrop/maven-openjdk11 as build                         
-
+FROM openjdk:11-slim-buster as build                         
+RUN mkdir -p /app
 WORKDIR /app
  
-COPY pom.xml .
+COPY .mvn/ .mvn
+COPY mvnw pom.xml .
 COPY src ./src 
 
-RUN mvn clean install package
+RUN chmod +x mvnw
+RUN ./mvnw -B package  
 
 
 ### STAGE 2: RUN ###
