@@ -1,6 +1,6 @@
 ### STAGE 1: Build ###
 FROM quay.io/snowdrop/maven-openjdk11 as build                         
-RUN mkdir -p /app
+
 WORKDIR /app
  
 COPY pom.xml .
