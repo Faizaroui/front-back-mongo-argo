@@ -1,20 +1,21 @@
 ### STAGE 1: Build ###
-FROM openjdk:11-slim-buster as build                         
+FROM eclipse-temurin:11-jdk as build
+
 RUN mkdir -p /app
 WORKDIR /app
- 
+
 COPY .mvn/ .mvn
-COPY mvnw pom.xml .
-COPY src ./src 
+COPY mvnw pom.xml ./
+COPY src ./src
 
 RUN chmod +x mvnw
-RUN ./mvnw -B package  
+RUN ./mvnw -B package
 
+### STAGE 2: Run ###
+FROM eclipse-temurin:11-jre
 
-### STAGE 2: RUN ###
-
-FROM openjdk:8-jdk-alpine
+WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
-ENTRYPOINT ["java","-jar", "/app.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]

@@ -6,20 +6,19 @@ metadata:
     kubernetes.io/ingress.class: nginx
 spec:
   rules:
-  - host: "myapp-full.local"
-    http:
+  - http:
       paths:
-      - pathType: Prefix
-        path: "/"
+      - path: /
+        pathType: Prefix
         backend:
           service:
-            name: front
+            name: frontend
             port:
               number: 80
-      - pathType: Prefix
-        path: "/rest"
+      - path: /rest
+        pathType: Prefix
         backend:
           service:
             name: backend
             port:
-              number: 8080
+              number: 80
